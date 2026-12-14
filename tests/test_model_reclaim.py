@@ -91,7 +91,7 @@ class FixtureTest(unittest.TestCase):
         self.assertEqual(data["reclaimable_bytes"], 18 * MB)
         out = self.base / "dashboard.html"
         mr.write_dashboard(self.result, out)
-        page = out.read_text()
+        page = out.read_text(encoding="utf-8")
         self.assertIn("You can reclaim", page)
         self.assertIn("Pause motion", page)
         self.assertIn("prefers-reduced-motion", page)
