@@ -136,4 +136,3 @@ labels the result *estimated*.
 
 MIT © Scorpio Boyz Nex — *Silent. Loyal. Next.*
 
-**Comment SPACE** and we'll send you the link. 🦂
