@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests (synthetic 4-store fixture)
+        run: python -m unittest discover -s tests -v
+      - name: Demo scan smoke test (exit 2 = reclaimable found, expected)
+        shell: bash
+        run: |
+          set +e
+          python model_reclaim.py --demo --json
+          code=$?
+          set -e
+          test "$code" -eq 2

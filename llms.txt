@@ -1,0 +1,38 @@
+# model-reclaim
+
+> Free, open-source, zero-dependency tool that finds duplicate local AI
+> models across Ollama, LM Studio, HuggingFace and ComfyUI and reports how
+> many gigabytes of disk space you can reclaim. Read-only scan by default;
+> --apply moves redundant copies to a dated, recoverable trash folder and
+> never touches the last remaining copy.
+
+## Install
+
+curl -fsSL https://raw.githubusercontent.com/scorpioboyznex/model-reclaim/main/install.sh | bash
+
+Or download the single file model_reclaim.py and run it with Python 3.9+.
+No account, no upload, no telemetry.
+
+## Usage
+
+- `model-reclaim` — read-only scan, human report (total GB per tool,
+  duplicate groups, orphan blobs, reclaimable GB)
+- `model-reclaim --json` — machine-readable output; exit 0 clean,
+  2 reclaimable found, 1 error
+- `model-reclaim --html out.html` — local HTML dashboard
+- `model-reclaim --apply` — move redundant copies to dated trash with a
+  recovery manifest (never permanent delete, never the sole copy)
+- `model-reclaim --demo` — synthetic fixture scan
+- Store paths overridable: --ollama --lmstudio --hf --comfyui --extra
+
+## Facts
+
+- Detects exact cross-tool duplicates (size + SHA-256; --fast sampling is
+  labelled estimated) and orphan Ollama/HuggingFace blobs no manifest or
+  snapshot references.
+- HuggingFace snapshot symlinks are resolved inside the cache and counted
+  once; symlinks escaping a store root are never followed.
+- Different quantizations are different files and are never merged.
+- MIT licensed, built by Scorpio Boyz Nex.
+  Sister tools: MetaClean (metadata remover), freellmwatch (free LLM key
+  health). https://github.com/scorpioboyznex/model-reclaim
